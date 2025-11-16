@@ -50,7 +50,7 @@ router.patch(
 
 router.get(
     "/getPost",
-    authentication(),
+    // authentication(),
     postService.getPost
 )
 export default router

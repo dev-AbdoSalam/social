@@ -4,6 +4,7 @@ import { asyncHandler } from './../../../utils/response/error.js';
 import * as dbService from "../../../DB/db.service.js"
 import postModel from '../../../DB/model/Post.model.js';
 import { roleTypes } from '../../../DB/model/User.model.js';
+import { pignate } from '../../../pigination.js';
 
 export const createPost = asyncHandler(async (req, res, next) => {
     const { content } = req.body
@@ -84,7 +85,9 @@ export const unfreezePost = asyncHandler(async (req, res, next) => {
 })
 
 export const getPost = asyncHandler(async (req, res, next) => {
-    const posts = await dbService.find({
+    const { page, size } = req.query
+    const data = await pignate({
+        page,size,
         model: postModel,
         filter: { isDeleted: { $exists: false } },
         populate: [{
@@ -96,5 +99,5 @@ export const getPost = asyncHandler(async (req, res, next) => {
             }]
         }]
     })
-    return successResponse({ res, data: { posts } })
+    return successResponse({ res, data: { data } })
 })
